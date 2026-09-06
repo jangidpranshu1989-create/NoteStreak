@@ -1,0 +1,15 @@
+<resources>
+    <color name="indigo_500">#6C63FF</color>
+    <color name="indigo_700">#5A52D5</color>
+    <color name="charcoal">#121212</color>
+    <color name="charcoal_light">#1E1E1E</color>
+    <color name="charcoal_lighter">#2C2C2C</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_muted">#B0B0B0</color>
+    
+    <color name="green_grade">#4CAF50</color>
+    <color name="amber_grade">#FFC107</color>
+    <color name="red_grade">#F44336</color>
+    
+    <color name="transparent">#00000000</color>
+</resources>
