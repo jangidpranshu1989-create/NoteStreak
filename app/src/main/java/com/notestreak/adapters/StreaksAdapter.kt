@@ -35,20 +35,16 @@ class StreaksAdapter(
 
     inner class StreakViewHolder(private val binding: ItemStreakBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(streak: Streak) {
-            binding.tvEmoji.text = streak.emoji
             binding.tvTitle.text = streak.title
             binding.tvCount.text = streak.count.toString() + " day streak"
             
             val today = dateFormat.format(Date())
             val isTickedToday = streak.lastTickDate == today
             
-            if (isTickedToday) {
-                binding.ivTick.setImageResource(android.R.drawable.checkbox_on_background)
-            } else {
-                binding.ivTick.setImageResource(android.R.drawable.checkbox_off_background)
-            }
+            binding.cbDone.setOnCheckedChangeListener(null)
+            binding.cbDone.isChecked = isTickedToday
             
-            binding.ivTick.setOnClickListener { onTickToggle(streak) }
+            binding.cbDone.setOnClickListener { onTickToggle(streak) }
             binding.root.setOnClickListener { onClick(streak) }
         }
     }

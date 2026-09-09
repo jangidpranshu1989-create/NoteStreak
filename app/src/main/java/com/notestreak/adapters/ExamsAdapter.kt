@@ -36,18 +36,18 @@ class ExamsAdapter(
 
     inner class ExamViewHolder(private val binding: ItemExamBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(exam: Exam) {
-            binding.tvSubject.text = exam.subject
+            binding.tvTitle.text = exam.subject
             val dateStr = dateFormat.format(Date(exam.dateMillis))
-            binding.tvTestName.text = exam.testName + " • " + dateStr
-            binding.tvMarks.text = exam.marksObtained.toString() + " / " + exam.totalMarks.toString()
+            binding.tvDate.text = exam.testName + " • " + dateStr
+            binding.tvScore.text = exam.marksObtained.toString() + " / " + exam.totalMarks.toString()
             
             val pct = exam.percentage
             binding.tvPercentage.text = String.format("%.1f%%", pct)
             
             val colorRes = when {
-                pct >= 75f -> R.color.green_grade
-                pct >= 50f -> R.color.amber_grade
-                else -> R.color.red_grade
+                pct >= 75f -> R.color.status_green
+                pct >= 50f -> R.color.status_amber
+                else -> R.color.status_red
             }
             binding.tvPercentage.setTextColor(ContextCompat.getColor(binding.root.context, colorRes))
             

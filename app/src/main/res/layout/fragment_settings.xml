@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_near_black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="24dp">
+        
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_pro_back"
+            android:background="?selectableItemBackgroundBorderless"
+            app:tint="@color/text_primary" />
+            
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter"
+            android:layout_marginStart="16dp" />
+    </LinearLayout>
+
+    <!-- Settings Items -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="24dp" android:paddingVertical="16dp" android:gravity="center_vertical">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_canvas" app:tint="@color/text_secondary" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Appearance" android:textColor="@color/text_primary" android:textSize="16sp" android:layout_marginStart="16dp" android:fontFamily="@font/inter"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dark Mode" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/inter"/>
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_pro_more" app:tint="@color/text_secondary" android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" android:layout_marginHorizontal="64dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="24dp" android:paddingVertical="16dp" android:gravity="center_vertical">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_alarm" app:tint="@color/text_secondary" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Notifications" android:textColor="@color/text_primary" android:textSize="16sp" android:layout_marginStart="16dp" android:fontFamily="@font/inter"/>
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_pro_more" app:tint="@color/text_secondary" android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" android:layout_marginHorizontal="64dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="24dp" android:paddingVertical="16dp" android:gravity="center_vertical">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_settings" app:tint="@color/text_secondary" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Account &amp; Sync" android:textColor="@color/text_primary" android:textSize="16sp" android:layout_marginStart="16dp" android:fontFamily="@font/inter"/>
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_pro_more" app:tint="@color/text_secondary" android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" android:layout_marginHorizontal="64dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="24dp" android:paddingVertical="16dp" android:gravity="center_vertical">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_save" app:tint="@color/text_secondary" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Backup &amp; Restore" android:textColor="@color/text_primary" android:textSize="16sp" android:layout_marginStart="16dp" android:fontFamily="@font/inter"/>
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_pro_more" app:tint="@color/text_secondary" android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" android:layout_marginHorizontal="64dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="24dp" android:paddingVertical="16dp" android:gravity="center_vertical">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_notes" app:tint="@color/text_secondary" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="About NoteStreak" android:textColor="@color/text_primary" android:textSize="16sp" android:layout_marginStart="16dp" android:fontFamily="@font/inter"/>
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_pro_more" app:tint="@color/text_secondary" android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Version 1.0.0"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
+
+</LinearLayout>

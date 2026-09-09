@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/charcoal"
+    android:background="@color/bg_near_black"
     android:padding="16dp">
 
     <LinearLayout
@@ -15,9 +15,9 @@
             android:id="@+id/btn_back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@android:drawable/ic_menu_revert"
+            android:src="@drawable/ic_pro_back"
             android:background="?selectableItemBackgroundBorderless"
-            android:tint="@color/indigo_500" />
+            android:tint="@color/violet_accent" />
         <Space
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -26,16 +26,16 @@
             android:id="@+id/btn_reminder"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@android:drawable/ic_popup_reminder"
+            android:src="@drawable/ic_pro_alarm"
             android:background="?selectableItemBackgroundBorderless"
-            android:tint="@color/indigo_500" />
+            android:tint="@color/violet_accent" />
         <Button
             android:id="@+id/btn_save"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Save"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/indigo_500"
+            android:textColor="@color/text_primary"
+            android:backgroundTint="@color/violet_accent"
             android:layout_marginStart="16dp" />
     </LinearLayout>
 
@@ -44,8 +44,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Subject (e.g. Math)"
-        android:textColorHint="@color/text_muted"
-        android:textColor="@color/white"
+        android:textColorHint="@color/text_secondary"
+        android:textColor="@color/text_primary"
         android:layout_marginTop="16dp" />
 
     <EditText
@@ -53,8 +53,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Test Name (e.g. Midterm)"
-        android:textColorHint="@color/text_muted"
-        android:textColor="@color/white"
+        android:textColorHint="@color/text_secondary"
+        android:textColor="@color/text_primary"
         android:layout_marginTop="8dp" />
         
     <LinearLayout
@@ -69,13 +69,13 @@
             android:layout_weight="1"
             android:hint="Marks obtained"
             android:inputType="numberDecimal"
-            android:textColorHint="@color/text_muted"
-            android:textColor="@color/white" />
+            android:textColorHint="@color/text_secondary"
+            android:textColor="@color/text_primary" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="/"
-            android:textColor="@color/white"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:paddingHorizontal="8dp" />
         <EditText
@@ -85,8 +85,8 @@
             android:layout_weight="1"
             android:hint="Total marks"
             android:inputType="numberDecimal"
-            android:textColorHint="@color/text_muted"
-            android:textColor="@color/white" />
+            android:textColorHint="@color/text_secondary"
+            android:textColor="@color/text_primary" />
     </LinearLayout>
 
     <Button
@@ -94,8 +94,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Select Date"
-        android:backgroundTint="@color/charcoal_lighter"
-        android:textColor="@color/indigo_500"
+        android:backgroundTint="@color/surface_charcoal_light"
+        android:textColor="@color/violet_accent"
         android:layout_marginTop="8dp" />
 
     <EditText
@@ -105,7 +105,7 @@
         android:layout_weight="1"
         android:hint="Notes (e.g. topics to revise)..."
         android:gravity="top"
-        android:textColorHint="@color/text_muted"
-        android:textColor="@color/white"
+        android:textColorHint="@color/text_secondary"
+        android:textColor="@color/text_primary"
         android:layout_marginTop="8dp" />
 </LinearLayout>

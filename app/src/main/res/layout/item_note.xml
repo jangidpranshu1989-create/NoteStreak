@@ -1,70 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:background="@drawable/bg_card"
-    android:padding="16dp"
-    android:layout_marginBottom="8dp">
-
-    <View
-        android:id="@+id/v_badge"
-        android:layout_width="4dp"
-        android:layout_height="match_parent"
-        android:background="@color/indigo_500"
-        android:layout_marginEnd="12dp" />
+    app:cardBackgroundColor="@color/surface_charcoal"
+    app:cardCornerRadius="24dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/border_subtle"
+    android:layout_marginBottom="12dp"
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="20dp">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
             <TextView
                 android:id="@+id/tv_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                tools:text="Meeting Notes"
-                android:textColor="@color/white"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-            <ImageView
-                android:id="@+id/iv_favorite"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@android:drawable/btn_star_big_on"
-                android:visibility="gone" />
+                tools:text="Idea startup"
+                android:textColor="@color/text_primary"
+                android:fontFamily="@font/inter"
+                android:textStyle="bold"
+                android:textSize="18sp" />
+<ImageView
+    android:id="@+id/iv_favorite"
+    android:layout_width="20dp"
+    android:layout_height="20dp"
+    android:src="@drawable/ic_pro_check"
+    android:visibility="visible"
+    app:tint="@color/violet_accent" />
             <ImageButton
                 android:id="@+id/btn_menu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@android:drawable/ic_menu_more"
+                android:src="@drawable/ic_pro_more"
                 android:background="?selectableItemBackgroundBorderless"
-                android:tint="@color/text_muted"
-                android:layout_marginStart="8dp" />
+                app:tint="@color/text_secondary"
+                android:layout_marginStart="8dp"
+                 />
         </LinearLayout>
-        <TextView
-            android:id="@+id/tv_content_preview"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:text="Discussed the new architecture..."
-            android:textColor="@color/text_muted"
-            android:textSize="14sp"
-            android:maxLines="2"
-            android:ellipsize="end"
-            android:layout_marginTop="4dp" />
+        
         <TextView
             android:id="@+id/tv_metadata"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            tools:text="Updated: 10:00 AM"
-            android:textColor="@color/indigo_500"
+            tools:text="# General • 2 days ago"
+            android:textColor="#6E6E7F"
             android:textSize="12sp"
-            android:layout_marginTop="8dp" />
+            android:fontFamily="@font/inter"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+android:id="@+id/tv_content_preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Build a productivity app with AI..."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:fontFamily="@font/inter"
+            android:layout_marginTop="12dp"
+            android:maxLines="2"
+            android:lineSpacingMultiplier="1.3"
+            android:ellipsize="end" />
+            
     </LinearLayout>
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

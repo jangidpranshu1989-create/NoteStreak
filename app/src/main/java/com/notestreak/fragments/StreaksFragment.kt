@@ -52,7 +52,7 @@ class StreaksFragment : Fragment() {
         binding.rvStreaks.layoutManager = LinearLayoutManager(requireContext())
         binding.rvStreaks.adapter = adapter
 
-        binding.fabAddStreak.setOnClickListener { showAddDialog() }
+        
 
         binding.chipAll.setOnClickListener { setFilter("All") }
         binding.chipActive.setOnClickListener { setFilter("Active") }

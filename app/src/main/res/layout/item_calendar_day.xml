@@ -1,26 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="?selectableItemBackgroundBorderless"
     android:layout_width="match_parent"
-    android:layout_height="48dp"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="?selectableItemBackground">
-    
+    android:padding="8dp">
+
     <TextView
         android:id="@+id/tv_day_number"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:text="1"
-        android:textColor="@color/white"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:gravity="center"
-        android:textSize="14sp" />
-        
+        android:text="1"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter" />
+
     <View
         android:id="@+id/v_event_dot"
         android:layout_width="4dp"
         android:layout_height="4dp"
-        android:layout_marginTop="2dp"
         android:background="@drawable/bg_circle"
-        android:backgroundTint="@color/indigo_500"
+        android:backgroundTint="@color/violet_accent"
+        android:layout_marginTop="4dp"
         android:visibility="invisible" />
+
 </LinearLayout>

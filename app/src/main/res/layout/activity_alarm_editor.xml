@@ -1,90 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/charcoal"
-    android:padding="16dp">
+    android:background="@color/bg_near_black"
+    android:paddingTop="32dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="16dp">
+        
         <ImageButton
             android:id="@+id/btn_back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@android:drawable/ic_menu_revert"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_pro_back"
             android:background="?selectableItemBackgroundBorderless"
-            android:tint="@color/indigo_500" />
+            app:tint="@color/text_secondary" />
+            
         <Space
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1" />
-        <Button
+            
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_save"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Save"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/indigo_500" />
+            android:textColor="@color/text_primary"
+            app:backgroundTint="@color/violet_accent"
+            app:cornerRadius="24dp" />
     </LinearLayout>
 
-    <TimePicker
-        android:id="@+id/time_picker"
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:timePickerMode="spinner" />
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:paddingHorizontal="32dp"
+        android:paddingTop="16dp">
+        
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            
+            <TimePicker
+                android:id="@+id/time_picker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:timePickerMode="spinner"
+                android:theme="@style/Theme.NoteStreak" />
 
-    <EditText
-        android:id="@+id/et_label"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Label (e.g. Wake up)"
-        android:textColorHint="@color/text_muted"
-        android:textColor="@color/white"
-        android:layout_marginTop="16dp" />
+            <EditText
+                android:id="@+id/et_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:hint="Alarm Label (e.g. Wake up)"
+                android:textColorHint="@color/text_secondary"
+                android:textColor="@color/text_primary"
+                android:padding="16dp"
+                android:layout_marginTop="24dp" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Repeat on"
-        android:textColor="@color/text_muted"
-        android:layout_marginTop="16dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REPEAT ON"
+                android:textColor="@color/text_secondary"
+                android:fontFamily="@font/inter"
+                android:letterSpacing="0.1"
+                android:textSize="12sp"
+                android:layout_marginTop="24dp" />
 
-    <LinearLayout
-        android:id="@+id/ll_days"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="7"
-        android:layout_marginTop="8dp">
-        <ToggleButton android:id="@+id/btn_mon" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:textOn="M" android:textOff="M" android:textColor="@color/white" android:background="@drawable/bg_day_toggle" />
-        <ToggleButton android:id="@+id/btn_tue" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:textOn="T" android:textOff="T" android:textColor="@color/white" android:background="@drawable/bg_day_toggle" android:layout_marginStart="4dp"/>
-        <ToggleButton android:id="@+id/btn_wed" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:textOn="W" android:textOff="W" android:textColor="@color/white" android:background="@drawable/bg_day_toggle" android:layout_marginStart="4dp"/>
-        <ToggleButton android:id="@+id/btn_thu" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:textOn="T" android:textOff="T" android:textColor="@color/white" android:background="@drawable/bg_day_toggle" android:layout_marginStart="4dp"/>
-        <ToggleButton android:id="@+id/btn_fri" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:textOn="F" android:textOff="F" android:textColor="@color/white" android:background="@drawable/bg_day_toggle" android:layout_marginStart="4dp"/>
-        <ToggleButton android:id="@+id/btn_sat" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:textOn="S" android:textOff="S" android:textColor="@color/white" android:background="@drawable/bg_day_toggle" android:layout_marginStart="4dp"/>
-        <ToggleButton android:id="@+id/btn_sun" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:textOn="S" android:textOff="S" android:textColor="@color/white" android:background="@drawable/bg_day_toggle" android:layout_marginStart="4dp"/>
-    </LinearLayout>
+            <LinearLayout
+                android:id="@+id/ll_days"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="7"
+                android:layout_marginTop="12dp">
+                <ToggleButton android:id="@+id/btn_mon" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:textOn="M" android:textOff="M" android:textColor="@color/text_primary" android:background="@drawable/bg_day_toggle" android:textStyle="bold" />
+                <ToggleButton android:id="@+id/btn_tue" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:textOn="T" android:textOff="T" android:textColor="@color/text_primary" android:background="@drawable/bg_day_toggle" android:textStyle="bold" android:layout_marginStart="8dp"/>
+                <ToggleButton android:id="@+id/btn_wed" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:textOn="W" android:textOff="W" android:textColor="@color/text_primary" android:background="@drawable/bg_day_toggle" android:textStyle="bold" android:layout_marginStart="8dp"/>
+                <ToggleButton android:id="@+id/btn_thu" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:textOn="T" android:textOff="T" android:textColor="@color/text_primary" android:background="@drawable/bg_day_toggle" android:textStyle="bold" android:layout_marginStart="8dp"/>
+                <ToggleButton android:id="@+id/btn_fri" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:textOn="F" android:textOff="F" android:textColor="@color/text_primary" android:background="@drawable/bg_day_toggle" android:textStyle="bold" android:layout_marginStart="8dp"/>
+                <ToggleButton android:id="@+id/btn_sat" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:textOn="S" android:textOff="S" android:textColor="@color/text_primary" android:background="@drawable/bg_day_toggle" android:textStyle="bold" android:layout_marginStart="8dp"/>
+                <ToggleButton android:id="@+id/btn_sun" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:textOn="S" android:textOff="S" android:textColor="@color/text_primary" android:background="@drawable/bg_day_toggle" android:textStyle="bold" android:layout_marginStart="8dp"/>
+            </LinearLayout>
 
-    <Button
-        android:id="@+id/btn_sound"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Select Sound"
-        android:backgroundTint="@color/charcoal_lighter"
-        android:textColor="@color/indigo_500"
-        android:layout_marginTop="16dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_sound"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Select Sound"
+                app:backgroundTint="@color/surface_charcoal"
+                android:textColor="@color/violet_accent"
+                app:cornerRadius="16dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/border_subtle"
+                android:layout_marginTop="24dp" />
 
-    <EditText
-        android:id="@+id/et_notes"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:hint="Optional notes..."
-        android:gravity="top"
-        android:textColorHint="@color/text_muted"
-        android:textColor="@color/white"
-        android:layout_marginTop="16dp" />
+            <EditText
+                android:id="@+id/et_notes"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="@drawable/bg_card"
+                android:hint="Optional notes..."
+                android:gravity="top"
+                android:padding="16dp"
+                android:textColorHint="@color/text_secondary"
+                android:textColor="@color/text_primary"
+                android:layout_marginTop="24dp" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="24dp">
+        
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Add New"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter" />
+            
+        <ImageButton
+            android:id="@+id/btn_close"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_pro_close"
+            android:background="?selectableItemBackgroundBorderless"
+            app:tint="@color/text_secondary" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/btn_new_ai" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp" android:background="?selectableItemBackground">
+        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_circle" android:backgroundTint="@color/violet_accent_glow" android:src="@drawable/ic_pro_mic" android:padding="12dp" app:tint="@color/violet_accent" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NoteStreak AI" android:textColor="@color/text_primary" android:textSize="16sp" android:fontFamily="@font/inter"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your personal AI study assistant" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/inter"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/btn_new_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp" android:background="?selectableItemBackground">
+        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_circle" android:backgroundTint="@color/violet_accent_glow" android:src="@drawable/ic_pro_notes" android:padding="12dp" app:tint="@color/violet_accent" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Note" android:textColor="@color/text_primary" android:textSize="16sp" android:fontFamily="@font/inter"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Write a text note" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/inter"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/btn_new_canvas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp" android:background="?selectableItemBackground">
+        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_circle" android:backgroundTint="#20007AFF" android:src="@drawable/ic_pro_canvas" android:padding="12dp" app:tint="#007AFF" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Canvas" android:textColor="@color/text_primary" android:textSize="16sp" android:fontFamily="@font/inter"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Draw and create" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/inter"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/btn_new_alarm" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp" android:background="?selectableItemBackground">
+        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_circle" android:backgroundTint="#20FF9500" android:src="@drawable/ic_pro_alarm" android:padding="12dp" app:tint="#FF9500" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Alarm" android:textColor="@color/text_primary" android:textSize="16sp" android:fontFamily="@font/inter"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Set a reminder" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/inter"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/btn_new_streak" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp" android:background="?selectableItemBackground">
+        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_circle" android:backgroundTint="#2034C759" android:src="@drawable/ic_pro_streaks" android:padding="12dp" app:tint="#34C759" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Streak" android:textColor="@color/text_primary" android:textSize="16sp" android:fontFamily="@font/inter"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Build a habit" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/inter"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/btn_new_exam" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="12dp" android:background="?selectableItemBackground">
+        <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_circle" android:backgroundTint="#20FF2D55" android:src="@drawable/ic_pro_exams" android:padding="12dp" app:tint="#FF2D55" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Exam" android:textColor="@color/text_primary" android:textSize="16sp" android:fontFamily="@font/inter"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Track your progress" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/inter"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

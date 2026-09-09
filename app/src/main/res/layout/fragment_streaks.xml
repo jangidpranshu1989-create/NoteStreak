@@ -1,108 +1,170 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
-    android:background="@color/charcoal">
+    android:background="@color/bg_near_black">
 
-    <LinearLayout
-        android:id="@+id/ll_streak_summary"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@drawable/bg_card"
-        android:padding="16dp"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="200dp"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="24dp">
         
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Best Active Streak"
-            android:textColor="@color/text_muted"
-            android:textSize="14sp" />
-            
-        <TextView
-            android:id="@+id/tv_best_streak"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:text="🔥 15 days - Workout"
-            android:textColor="@color/white"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginTop="4dp" />
-            
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Keep going!"
-            android:textColor="@color/indigo_500"
-            android:textSize="12sp"
-            android:textStyle="italic"
-            android:layout_marginTop="4dp" />
-    </LinearLayout>
-
-    <HorizontalScrollView
-        android:id="@+id/hsv_chips"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:scrollbars="none"
-        app:layout_constraintTop_toBottomOf="@id/ll_streak_summary">
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            <TextView
-                android:id="@+id/chip_all"
-                android:layout_width="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="All"
-                android:textColor="@color/white"
-                android:background="@drawable/bg_pill_active"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="6dp"
-                android:layout_marginEnd="8dp" />
-            <TextView
-                android:id="@+id/chip_active"
-                android:layout_width="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
+                
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Streaks"
+                    android:textColor="@color/text_primary"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter" />
+                    
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/violet_accent_glow"
+                    android:src="@drawable/ic_pro_exams"
+                    android:padding="6dp"
+                    app:tint="@color/violet_accent" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Active"
-                android:textColor="@color/white"
-                android:background="@drawable/bg_pill_inactive"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="6dp"
-                android:layout_marginEnd="8dp" />
-            <TextView
-                android:id="@+id/chip_completed"
-                android:layout_width="wrap_content"
+                app:cardBackgroundColor="@color/violet_muted"
+                app:cardCornerRadius="24dp"
+                app:strokeWidth="0dp"
+                android:layout_marginBottom="24dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="24dp"
+                    android:gravity="center_vertical">
+                    
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_circle"
+                        android:backgroundTint="@color/white"
+                        android:src="@drawable/ic_pro_exams"
+                        android:padding="12dp"
+                        app:tint="@color/violet_accent" />
+                        
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="16dp">
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Best Streak"
+                            android:textColor="#D0D0FF"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/inter" />
+                            
+                        <TextView
+                            android:id="@+id/tv_best_streak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="2 days"
+                            android:textColor="@color/white"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/inter" />
+                            
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Keep going! You're doing great!"
+                            android:textColor="#D0D0FF"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/inter"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Completed"
-                android:textColor="@color/white"
-                android:background="@drawable/bg_pill_inactive"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="6dp" />
+                android:scrollbars="none"
+                android:layout_marginBottom="24dp">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    
+                    <TextView
+                        android:id="@+id/chip_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="All"
+                        android:textColor="@color/text_primary"
+                        android:gravity="center"
+                        android:paddingHorizontal="24dp"
+                        android:background="@drawable/bg_circle"
+                        android:backgroundTint="@color/violet_accent"
+                        android:textSize="14sp"
+                        android:layout_marginEnd="8dp"/>
+                        
+                    <TextView
+                        android:id="@+id/chip_active"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Active"
+                        android:textColor="@color/text_primary"
+                        android:gravity="center"
+                        android:paddingHorizontal="24dp"
+                        android:background="@drawable/bg_circle"
+                        android:backgroundTint="@color/surface_charcoal"
+                        android:textSize="14sp"
+                        android:layout_marginEnd="8dp"/>
+                        
+                    <TextView
+                        android:id="@+id/chip_completed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Completed"
+                        android:textColor="@color/text_primary"
+                        android:gravity="center"
+                        android:paddingHorizontal="24dp"
+                        android:background="@drawable/bg_circle"
+                        android:backgroundTint="@color/surface_charcoal"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_streaks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+                
         </LinearLayout>
-    </HorizontalScrollView>
+    </androidx.core.widget.NestedScrollView>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_streaks"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="12dp"
-        app:layout_constraintTop_toBottomOf="@id/hsv_chips"
-        app:layout_constraintBottom_toBottomOf="parent" />
+    
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab_add_streak"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="@color/indigo_500"
-        app:tint="@color/white"
-        android:layout_margin="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

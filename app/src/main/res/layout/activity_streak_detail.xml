@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/charcoal"
+    android:background="@color/bg_near_black"
     android:padding="16dp">
 
     <LinearLayout
@@ -15,16 +15,16 @@
             android:id="@+id/btn_back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@android:drawable/ic_menu_revert"
+            android:src="@drawable/ic_pro_back"
             android:background="?selectableItemBackgroundBorderless"
-            android:tint="@color/indigo_500" />
+            android:tint="@color/violet_accent" />
         <TextView
             android:id="@+id/tv_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Title"
-            android:textColor="@color/white"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold"
             android:gravity="center" />
@@ -32,9 +32,9 @@
             android:id="@+id/btn_menu"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@android:drawable/ic_menu_more"
+            android:src="@drawable/ic_pro_more"
             android:background="?selectableItemBackgroundBorderless"
-            android:tint="@color/indigo_500" />
+            android:tint="@color/violet_accent" />
     </LinearLayout>
 
     <LinearLayout
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="15"
-            android:textColor="@color/white"
+            android:textColor="@color/text_primary"
             android:textSize="64sp"
             android:textStyle="bold" />
             
@@ -66,7 +66,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="days"
-            android:textColor="@color/text_muted"
+            android:textColor="@color/text_secondary"
             android:textSize="16sp" />
             
         <TextView
@@ -74,7 +74,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Longest streak: 20 days"
-            android:textColor="@color/indigo_500"
+            android:textColor="@color/violet_accent"
             android:textSize="14sp"
             android:layout_marginTop="8dp" />
     </LinearLayout>
@@ -83,7 +83,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="This Week"
-        android:textColor="@color/white"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
         android:textStyle="bold"
         android:layout_marginTop="24dp" />
@@ -96,13 +96,13 @@
         android:layout_marginTop="8dp"
         android:background="@drawable/bg_card"
         android:padding="12dp">
-        <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_muted" />
-        <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_muted" />
-        <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_muted" />
-        <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_muted" />
-        <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_muted" />
-        <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_muted" />
-        <TextView android:id="@+id/day_7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_muted" />
+        <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_secondary" />
+        <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_secondary" />
+        <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_secondary" />
+        <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_secondary" />
+        <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_secondary" />
+        <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_secondary" />
+        <TextView android:id="@+id/day_7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/text_secondary" />
     </LinearLayout>
 
     <TextView
@@ -110,7 +110,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Read 30 mins daily"
-        android:textColor="@color/text_muted"
+        android:textColor="@color/text_secondary"
         android:textSize="14sp"
         android:layout_marginTop="16dp" />
 
@@ -125,7 +125,7 @@
         android:layout_height="60dp"
         android:text="MARK TODAY"
         android:textSize="18sp"
-        android:textColor="@color/white"
-        android:backgroundTint="@color/indigo_500" />
+        android:textColor="@color/text_primary"
+        android:backgroundTint="@color/violet_accent" />
 
 </LinearLayout>

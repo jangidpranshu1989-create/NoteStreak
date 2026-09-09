@@ -7,6 +7,7 @@ import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -22,6 +23,7 @@ class NoteEditorActivity : AppCompatActivity() {
     private var noteId: Long = 0L
     private var reminderTime: Long? = null
     private var soundUri: String? = null
+    private var isEditMode = false
 
     private val soundPickerLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
@@ -38,11 +40,86 @@ class NoteEditorActivity : AppCompatActivity() {
         noteId = intent.getLongExtra("EXTRA_NOTE_ID", 0L)
         if (noteId > 0) {
             loadNote()
+            setEditMode(false)
+        } else {
+            setEditMode(true)
+        }
+        
+        val initialAiPrompt = intent.getStringExtra("EXTRA_INITIAL_AI_PROMPT")
+        if (!initialAiPrompt.isNullOrEmpty()) {
+            Toast.makeText(this, "AI is analyzing your canvas selection...", Toast.LENGTH_SHORT).show()
+            binding.btnAiAgent.isEnabled = false
+            
+            val systemPrompt = "You are an intelligent study assistant. Answer the user's question based on the selected canvas context. Format using Markdown."
+            GroqApiClient.chat(systemPrompt, initialAiPrompt) { response ->
+                runOnUiThread {
+                    binding.btnAiAgent.isEnabled = true
+                    if (response != null && !response.startsWith("Error:")) {
+                        val summary = "## AI Solution\n\n$response"
+                        val currentText = binding.etContent.text.toString()
+                        binding.etContent.setText(currentText + "\n\n" + summary)
+                        setEditMode(false)
+                    } else {
+                        Toast.makeText(this, "AI Failed: ${response ?: "Unknown error"}", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
         }
 
         binding.btnBack.setOnClickListener { finish() }
         binding.btnSave.setOnClickListener { saveNote() }
+        binding.btnSaveTop.setOnClickListener { saveNote() }
         binding.btnReminder.setOnClickListener { showReminderDialog() }
+        binding.btnEditToggle.setOnClickListener { toggleEditMode() }
+        binding.btnAiAgent.setOnClickListener {
+            val currentContent = binding.etContent.text.toString().trim()
+            if (currentContent.isEmpty()) {
+                Toast.makeText(this, "Please write some notes first for AI to summarize.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            
+            Toast.makeText(this, "AI is analyzing your notes...", Toast.LENGTH_SHORT).show()
+            binding.btnAiAgent.isEnabled = false
+            
+            val systemPrompt = "You are a study assistant. Summarize the following notes with key points, and suggest a revision schedule. Format using Markdown. Do not ask questions, just provide the summary."
+            GroqApiClient.chat(systemPrompt, currentContent) { response ->
+                runOnUiThread {
+                    binding.btnAiAgent.isEnabled = true
+                    if (response != null && !response.startsWith("Error:")) {
+                        val summary = "## AI Summary\n\n$response\n\n---\n\n## Original Notes\n\n$currentContent"
+                        binding.etContent.setText(summary)
+                        setEditMode(false)
+                        Toast.makeText(this, "AI Summary Generated!", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this, "AI Failed: ${response ?: "Unknown error"}", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun setEditMode(edit: Boolean) {
+        isEditMode = edit
+        if (edit) {
+            binding.markdownView.visibility = View.GONE
+            binding.etContent.visibility = View.VISIBLE
+            binding.btnEditToggle.setImageResource(android.R.drawable.ic_menu_view)
+            binding.btnEditToggle.backgroundTintList = getColorStateList(R.color.surface_charcoal)
+            binding.btnEditToggle.imageTintList = getColorStateList(R.color.text_secondary)
+            binding.btnEditToggle.tooltipText = "Read Mode"
+        } else {
+            binding.etContent.visibility = View.GONE
+            binding.markdownView.visibility = View.VISIBLE
+            binding.markdownView.setMarkdown(binding.etContent.text.toString())
+            binding.btnEditToggle.setImageResource(android.R.drawable.ic_menu_edit)
+            binding.btnEditToggle.backgroundTintList = getColorStateList(R.color.violet_accent)
+            binding.btnEditToggle.imageTintList = getColorStateList(R.color.white)
+            binding.btnEditToggle.tooltipText = "Edit Mode"
+        }
+    }
+    
+    private fun toggleEditMode() {
+        setEditMode(!isEditMode)
     }
 
     private fun loadNote() {
@@ -123,7 +200,9 @@ class NoteEditorActivity : AppCompatActivity() {
             action = android.appwidget.AppWidgetManager.ACTION_APPWIDGET_UPDATE
         }
         sendBroadcast(intent)
-        finish()
+        
+        setEditMode(false)
+        Toast.makeText(this, "Note saved", Toast.LENGTH_SHORT).show()
     }
 
     private fun pickReminderTime() {

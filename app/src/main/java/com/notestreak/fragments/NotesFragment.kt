@@ -48,9 +48,7 @@ class NotesFragment : Fragment() {
         binding.rvNotes.layoutManager = LinearLayoutManager(requireContext())
         binding.rvNotes.adapter = adapter
 
-        binding.fabAddNote.setOnClickListener {
-            startActivity(Intent(requireContext(), NoteEditorActivity::class.java))
-        }
+        
         
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
@@ -118,7 +116,7 @@ class NotesFragment : Fragment() {
 
     private fun showPopupMenu(note: Note, anchor: View) {
         val popup = PopupMenu(requireContext(), anchor)
-        popup.menu.add(0, 1, 0, "Edit")
+        popup.menu.add(0, 1, 0, "Rename / Edit")
         popup.menu.add(0, 2, 1, if (note.isFavorite) "Unfavorite" else "Favorite")
         popup.menu.add(0, 3, 2, "Delete")
         

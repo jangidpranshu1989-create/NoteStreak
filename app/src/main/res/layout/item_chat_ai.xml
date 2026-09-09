@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="horizontal"
+    android:paddingVertical="8dp"
+    android:paddingHorizontal="16dp">
+
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_circle"
+        android:backgroundTint="@color/violet_accent"
+        android:src="@drawable/ic_nav_ai"
+        android:padding="6dp"
+        app:tint="@color/white"
+        android:layout_marginTop="4dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="24dp">
+
+        <com.notestreak.MarkdownMathView
+            android:id="@+id/markdown_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <ImageButton
+            android:id="@+id/btn_copy"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_pro_copy"
+            android:background="?selectableItemBackgroundBorderless"
+            app:tint="@color/text_secondary"
+            android:layout_marginTop="8dp"
+            android:padding="6dp" />
+    </LinearLayout>
+</LinearLayout>

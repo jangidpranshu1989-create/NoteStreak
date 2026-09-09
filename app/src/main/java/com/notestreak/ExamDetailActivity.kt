@@ -69,9 +69,9 @@ class ExamDetailActivity : AppCompatActivity() {
             binding.tvPercentage.text = String.format("%.1f%%", pct)
 
             val colorRes = when {
-                pct >= 75f -> R.color.green_grade
-                pct >= 50f -> R.color.amber_grade
-                else -> R.color.red_grade
+                pct >= 75f -> R.color.status_green
+                pct >= 50f -> R.color.status_amber
+                else -> R.color.status_red
             }
             binding.tvPercentage.setTextColor(getColor(colorRes))
 

@@ -11,7 +11,7 @@
         android:id="@+id/radio_btn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:buttonTint="@color/indigo_500"
+        android:buttonTint="@color/violet_accent"
         android:clickable="false" />
 
     <TextView
@@ -19,7 +19,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textColor="@color/white"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
         android:layout_marginStart="12dp" />
 
@@ -29,5 +29,5 @@
         android:layout_height="wrap_content"
         android:src="@android:drawable/ic_media_play"
         android:background="?selectableItemBackgroundBorderless"
-        android:tint="@color/indigo_500" />
+        android:tint="@color/violet_accent" />
 </LinearLayout>

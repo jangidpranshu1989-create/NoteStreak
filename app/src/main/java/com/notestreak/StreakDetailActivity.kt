@@ -52,11 +52,11 @@ class StreakDetailActivity : AppCompatActivity() {
             if (lastTick == todayStr) {
                 binding.btnMarkToday.text = "COMPLETED TODAY"
                 binding.btnMarkToday.isEnabled = false
-                binding.btnMarkToday.backgroundTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.green_grade))
+                binding.btnMarkToday.backgroundTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.status_green))
             } else {
                 binding.btnMarkToday.text = "MARK TODAY"
                 binding.btnMarkToday.isEnabled = true
-                binding.btnMarkToday.backgroundTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.indigo_500))
+                binding.btnMarkToday.backgroundTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.violet_accent))
             }
             
             // Build the 7-day strip (just UI mock for now based on if today is ticked)
@@ -73,11 +73,11 @@ class StreakDetailActivity : AppCompatActivity() {
                 // Extremely simple visualization extrapolation
                 val daysAgo = 6 - i
                 if (lastTick == todayStr && daysAgo < count) {
-                    weekViews[i].setTextColor(getColor(R.color.indigo_500))
+                    weekViews[i].setTextColor(getColor(R.color.violet_accent))
                 } else if (lastTick != todayStr && (daysAgo - 1) < count && daysAgo > 0) {
-                    weekViews[i].setTextColor(getColor(R.color.indigo_500))
+                    weekViews[i].setTextColor(getColor(R.color.violet_accent))
                 } else {
-                    weekViews[i].setTextColor(getColor(R.color.text_muted))
+                    weekViews[i].setTextColor(getColor(R.color.text_secondary))
                 }
                 
                 cal.add(Calendar.DAY_OF_YEAR, -1)

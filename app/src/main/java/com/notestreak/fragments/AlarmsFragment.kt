@@ -48,14 +48,12 @@ class AlarmsFragment : Fragment() {
         binding.rvAlarms.layoutManager = LinearLayoutManager(requireContext())
         binding.rvAlarms.adapter = adapter
 
-        binding.fabAddAlarm.setOnClickListener {
-            startActivity(Intent(requireContext(), AlarmEditorActivity::class.java))
-        }
+        
 
-        binding.chipAll.setOnClickListener { setFilter("All") }
-        binding.chipCustom.setOnClickListener { setFilter("Custom") }
-        binding.chipNotes.setOnClickListener { setFilter("Notes") }
-        binding.chipStreaks.setOnClickListener { setFilter("Streaks") }
+//         binding.chipAll.setOnClickListener { setFilter("All") }
+//         binding.chipCustom.setOnClickListener { setFilter("Custom") }
+//         binding.chipNotes.setOnClickListener { setFilter("Notes") }
+//         binding.chipStreaks.setOnClickListener { setFilter("Streaks") }
     }
 
     override fun onResume() {
@@ -130,10 +128,10 @@ class AlarmsFragment : Fragment() {
 
     private fun setFilter(filter: String) {
         currentFilter = filter
-        binding.chipAll.setBackgroundResource(if (filter == "All") R.drawable.bg_pill_active else R.drawable.bg_pill_inactive)
-        binding.chipCustom.setBackgroundResource(if (filter == "Custom") R.drawable.bg_pill_active else R.drawable.bg_pill_inactive)
-        binding.chipNotes.setBackgroundResource(if (filter == "Notes") R.drawable.bg_pill_active else R.drawable.bg_pill_inactive)
-        binding.chipStreaks.setBackgroundResource(if (filter == "Streaks") R.drawable.bg_pill_active else R.drawable.bg_pill_inactive)
+//         binding.chipAll.setBackgroundResource(if (filter == "All") R.drawable.bg_pill_active else R.drawable.bg_pill_inactive)
+//         binding.chipCustom.setBackgroundResource(if (filter == "Custom") R.drawable.bg_pill_active else R.drawable.bg_pill_inactive)
+//         binding.chipNotes.setBackgroundResource(if (filter == "Notes") R.drawable.bg_pill_active else R.drawable.bg_pill_inactive)
+//         binding.chipStreaks.setBackgroundResource(if (filter == "Streaks") R.drawable.bg_pill_active else R.drawable.bg_pill_inactive)
         applyFilters()
     }
 

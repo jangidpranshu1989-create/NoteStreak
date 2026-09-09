@@ -41,9 +41,9 @@ class NotesAdapter(
             binding.tvContentPreview.text = note.content
             
             val updatedStr = dateFormat.format(Date(note.updatedAt))
-            var meta = "Updated: \$updatedStr"
+            var meta = "Updated: $updatedStr"
             if (!note.subject.isNullOrEmpty()) {
-                meta += " • \$note.subject"
+                meta += " • ${note.subject}"
             }
             binding.tvMetadata.text = meta
             

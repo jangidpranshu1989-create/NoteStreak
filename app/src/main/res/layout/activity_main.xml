@@ -3,27 +3,59 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/charcoal">
+    android:background="@color/bg_near_black">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/charcoal_light"
-        app:itemIconTint="@color/indigo_500"
-        app:itemTextColor="@color/text_muted"
-        app:menu="@menu/bottom_nav_menu"
+    <LinearLayout
+        android:id="@+id/custom_bottom_nav"
+        android:baselineAligned="false"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:orientation="horizontal"
+        android:background="@color/surface_nav"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        android:paddingHorizontal="8dp">
+
+        <LinearLayout android:id="@+id/nav_home" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="?selectableItemBackgroundBorderless">
+            <ImageView android:id="@+id/nav_icon_home" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_home" app:tint="@color/text_secondary" />
+            <TextView android:id="@+id/nav_label_home" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Home" android:textColor="@color/text_secondary" android:textSize="10sp" android:fontFamily="@font/inter" android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/nav_notes" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="?selectableItemBackgroundBorderless">
+            <ImageView android:id="@+id/nav_icon_notes" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_notes" app:tint="@color/text_secondary" />
+            <TextView android:id="@+id/nav_label_notes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Notes" android:textColor="@color/text_secondary" android:textSize="10sp" android:fontFamily="@font/inter" android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <FrameLayout android:id="@+id/nav_add" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_pro_add" android:background="@drawable/bg_circle" android:backgroundTint="@color/violet_accent" android:padding="12dp" app:tint="@color/white" android:layout_gravity="center" />
+        </FrameLayout>
+
+        <LinearLayout android:id="@+id/nav_streaks" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="?selectableItemBackgroundBorderless">
+            <ImageView android:id="@+id/nav_icon_streaks" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_streaks" app:tint="@color/text_secondary" />
+            <TextView android:id="@+id/nav_label_streaks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Streaks" android:textColor="@color/text_secondary" android:textSize="10sp" android:fontFamily="@font/inter" android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/nav_exams" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="?selectableItemBackgroundBorderless">
+            <ImageView android:id="@+id/nav_icon_exams" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pro_exams" app:tint="@color/text_secondary" />
+            <TextView android:id="@+id/nav_label_exams" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Exams" android:textColor="@color/text_secondary" android:textSize="10sp" android:fontFamily="@font/inter" android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border_subtle"
+        app:layout_constraintBottom_toTopOf="@id/custom_bottom_nav" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

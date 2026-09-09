@@ -43,9 +43,7 @@ class ExamsFragment : Fragment() {
         binding.rvExams.layoutManager = LinearLayoutManager(requireContext())
         binding.rvExams.adapter = adapter
 
-        binding.fabAddExam.setOnClickListener {
-            startActivity(Intent(requireContext(), ExamEditorActivity::class.java))
-        }
+        
 
         binding.chipAll.setOnClickListener { setFilter("All") }
         binding.chipUpcoming.setOnClickListener { setFilter("Upcoming") }

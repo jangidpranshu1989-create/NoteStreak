@@ -3,21 +3,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/charcoal_light"
+    android:background="@color/surface_charcoal"
     android:padding="8dp">
     <TextView
         android:id="@+id/widget_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Recent Notes"
-        android:textColor="@color/white"
+        android:textColor="@color/text_primary"
         android:textStyle="bold" />
     <TextView
         android:id="@+id/widget_notes_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:textColor="@color/text_muted"
+        android:textColor="@color/text_secondary"
         android:textSize="14sp"
         android:layout_marginTop="4dp" />
     <Button
@@ -25,6 +25,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="+"
-        android:backgroundTint="@color/indigo_500"
-        android:textColor="@color/white" />
+        android:backgroundTint="@color/violet_accent"
+        android:textColor="@color/text_primary" />
 </LinearLayout>

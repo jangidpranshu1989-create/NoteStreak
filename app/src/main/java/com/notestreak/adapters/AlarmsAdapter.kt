@@ -43,8 +43,8 @@ class AlarmsAdapter(
 
     inner class AlarmViewHolder(private val binding: ItemAlarmBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: UnifiedAlarmItem) {
-            binding.tvTime.text = item.timeStr
-            binding.tvLabel.text = "\${item.label} \${item.repeatStr}"
+            binding.tvLabel.text = item.label
+            binding.tvTime.text = "${item.timeStr} • ${item.repeatStr}".trim()
             
             // Set icon based on type
             val iconRes = when(item.type) {
@@ -63,7 +63,7 @@ class AlarmsAdapter(
                 onToggle(item, isChecked)
             }
             
-            binding.btnMenu.setOnClickListener { onMenuClick(item, it) }
+            // binding.btnMenu.setOnClickListener { onMenuClick(item, it) }
         }
     }
 }

@@ -41,32 +41,32 @@ class HomeFragment : Fragment() {
         
         setupGreeting()
         
-        binding.btnQuickAdd.setOnClickListener {
-            val popup = PopupMenu(requireContext(), it)
-            popup.menu.add(0, 1, 0, "New Note")
-            popup.menu.add(0, 2, 1, "Set Alarm")
-            popup.menu.add(0, 3, 2, "New Streak")
-            popup.menu.add(0, 4, 3, "Add Exam")
-            popup.setOnMenuItemClickListener { item ->
-                when(item.itemId) {
-                    1 -> startActivity(Intent(requireContext(), NoteEditorActivity::class.java))
-                    2 -> startActivity(Intent(requireContext(), AlarmEditorActivity::class.java))
-                    3 -> requireActivity().findViewById<BottomNavigationView>(R.id.bottom_navigation).selectedItemId = R.id.nav_streaks
-                    4 -> startActivity(Intent(requireContext(), ExamEditorActivity::class.java))
-                }
-                true
-            }
-            popup.show()
-        }
+        
+        val prefs = requireContext().getSharedPreferences("user_prefs", android.content.Context.MODE_PRIVATE)
+        binding.tvGreeting.text = prefs.getString("user_name", "Student")
+        
+        // Settings removed
 
         binding.tvSeeAll.setOnClickListener {
-            requireActivity().findViewById<BottomNavigationView>(R.id.bottom_navigation).selectedItemId = R.id.nav_notes
+            (requireActivity() as com.notestreak.MainActivity).selectTab("NOTES")
         }
         
-        binding.cardNotes.setOnClickListener { requireActivity().findViewById<BottomNavigationView>(R.id.bottom_navigation).selectedItemId = R.id.nav_notes }
-        binding.cardAlarms.setOnClickListener { requireActivity().findViewById<BottomNavigationView>(R.id.bottom_navigation).selectedItemId = R.id.nav_alarms }
-        binding.cardStreaks.setOnClickListener { requireActivity().findViewById<BottomNavigationView>(R.id.bottom_navigation).selectedItemId = R.id.nav_streaks }
-        binding.cardExams.setOnClickListener { requireActivity().findViewById<BottomNavigationView>(R.id.bottom_navigation).selectedItemId = R.id.nav_exams }
+        binding.cardNotes.setOnClickListener { (requireActivity() as com.notestreak.MainActivity).selectTab("NOTES") }
+        binding.cardAlarms.setOnClickListener { 
+            requireActivity().supportFragmentManager.beginTransaction()
+                .replace(R.id.nav_host_fragment, com.notestreak.fragments.AlarmsFragment())
+                .addToBackStack(null)
+                .commit()
+        }
+        binding.cardStreaks.setOnClickListener { (requireActivity() as com.notestreak.MainActivity).selectTab("STREAKS") }
+        binding.cardExams.setOnClickListener { (requireActivity() as com.notestreak.MainActivity).selectTab("EXAMS") }
+
+        binding.tvMonthYear.setOnClickListener {
+            requireActivity().supportFragmentManager.beginTransaction()
+                .replace(R.id.nav_host_fragment, com.notestreak.fragments.CalendarFragment())
+                .addToBackStack(null)
+                .commit()
+        }
 
         notesAdapter = NotesAdapter(
             onClick = { note -> 
@@ -131,12 +131,9 @@ class HomeFragment : Fragment() {
         binding.tvStatAlarms.text = "$alarms Active"
         binding.tvStatStreaks.text = "$streaks Ongoing"
         binding.tvStatExams.text = "$exams Upcoming"
-
-        val totalTasks = streaks
-        val doneTasks = streaksDone
-        binding.pbToday.max = if (totalTasks > 0) totalTasks else 1
-        binding.pbToday.progress = doneTasks
-        binding.tvFocusDesc.text = "$doneTasks of $totalTasks habits done today. Keep it up!"
+        // Today focus progress is no longer progress bar in the new UI, just text
+        // or a different style. Actually, there's no progress bar in the new design
+        // for today's focus, just a button "View". So we don't bind to pbToday.
     }
 
     private fun setupCalendar() {
@@ -227,7 +224,7 @@ class HomeFragment : Fragment() {
                     b.tvDayNumber.text = day.toString()
                     if (day == today) {
                         b.tvDayNumber.setBackgroundResource(R.drawable.bg_circle)
-                        b.tvDayNumber.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.indigo_500))
+                        b.tvDayNumber.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.violet_accent))
                     } else {
                         b.tvDayNumber.background = null
                     }

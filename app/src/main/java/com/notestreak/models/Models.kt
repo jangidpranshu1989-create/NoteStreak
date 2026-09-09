@@ -8,7 +8,9 @@ data class Note(
     val isFavorite: Boolean = false,
     val updatedAt: Long,
     val reminderTime: Long? = null,
-    val soundUri: String? = null
+    val soundUri: String? = null,
+    val isCanvas: Boolean = false,
+    val canvasData: String? = null
 )
 
 data class Alarm(

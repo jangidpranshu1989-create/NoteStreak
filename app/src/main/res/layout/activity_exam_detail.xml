@@ -2,7 +2,7 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/charcoal">
+    android:background="@color/bg_near_black">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -22,24 +22,24 @@
                     android:id="@+id/btn_back"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@android:drawable/ic_menu_revert"
+                    android:src="@drawable/ic_pro_back"
                     android:background="?selectableItemBackgroundBorderless"
-                    android:tint="@color/indigo_500" />
+                    android:tint="@color/violet_accent" />
                 <Space android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
                 <ImageButton
                     android:id="@+id/btn_edit"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@android:drawable/ic_menu_edit"
+                    android:src="@drawable/ic_pro_notes"
                     android:background="?selectableItemBackgroundBorderless"
-                    android:tint="@color/indigo_500" />
+                    android:tint="@color/violet_accent" />
                 <ImageButton
                     android:id="@+id/btn_delete"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@android:drawable/ic_menu_delete"
                     android:background="?selectableItemBackgroundBorderless"
-                    android:tint="@color/red_grade"
+                    android:tint="@color/status_red"
                     android:layout_marginStart="8dp" />
             </LinearLayout>
 
@@ -55,14 +55,14 @@
                     android:id="@+id/tv_subject"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="22sp"
                     android:textStyle="bold" />
                 <TextView
                     android:id="@+id/tv_test_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_muted"
+                    android:textColor="@color/text_secondary"
                     android:textSize="16sp" />
                 <TextView
                     android:id="@+id/tv_percentage"
@@ -75,7 +75,7 @@
                     android:id="@+id/tv_marks"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp" />
             </LinearLayout>
 
@@ -84,7 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:textColor="@color/indigo_500"
+                android:textColor="@color/violet_accent"
                 android:textSize="16sp"
                 android:textStyle="italic" />
 
@@ -92,13 +92,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Notes"
-                android:textColor="@color/text_muted"
+                android:textColor="@color/text_secondary"
                 android:layout_marginTop="24dp" />
             <TextView
                 android:id="@+id/tv_notes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:layout_marginTop="4dp" />
 
@@ -106,39 +106,39 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Stronger Areas (comma separated)"
-                android:textColor="@color/text_muted"
+                android:textColor="@color/text_secondary"
                 android:layout_marginTop="24dp" />
             <EditText
                 android:id="@+id/et_strengths"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:backgroundTint="@color/green_grade"
+                android:textColor="@color/text_primary"
+                android:backgroundTint="@color/status_green"
                 android:hint="e.g. Algebra, Logic"
-                android:textColorHint="@color/text_muted" />
+                android:textColorHint="@color/text_secondary" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Needs Improvement (comma separated)"
-                android:textColor="@color/text_muted"
+                android:textColor="@color/text_secondary"
                 android:layout_marginTop="16dp" />
             <EditText
                 android:id="@+id/et_weaknesses"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:backgroundTint="@color/red_grade"
+                android:textColor="@color/text_primary"
+                android:backgroundTint="@color/status_red"
                 android:hint="e.g. Geometry"
-                android:textColorHint="@color/text_muted" />
+                android:textColorHint="@color/text_secondary" />
 
             <Button
                 android:id="@+id/btn_save_analysis"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Save Analysis"
-                android:backgroundTint="@color/charcoal_lighter"
-                android:textColor="@color/indigo_500"
+                android:backgroundTint="@color/surface_charcoal_light"
+                android:textColor="@color/violet_accent"
                 android:layout_marginTop="8dp" />
 
         </LinearLayout>

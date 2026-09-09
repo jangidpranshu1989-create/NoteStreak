@@ -147,6 +147,38 @@ class ExamEditorActivity : AppCompatActivity() {
             stmt.bindLong(7, remVal)
             if (soundUri != null) stmt.bindString(8, soundUri) else stmt.bindNull(8)
             examId = stmt.executeInsert()
+            
+            // Contextual Automation: Auto-create study streak if score is low
+            if (totalMarks > 0 && (marksObtained / totalMarks) < 0.5f) {
+                val streakStmt = db.compileStatement("INSERT INTO streaks (title, description, emoji, count, longest_streak, is_archived) VALUES (?, ?, ?, ?, ?, ?)")
+                streakStmt.bindString(1, "Study $subject")
+                streakStmt.bindString(2, "Automatically created due to low score in $testName. Let's improve!")
+                streakStmt.bindString(3, "📚")
+                streakStmt.bindLong(4, 0)
+                streakStmt.bindLong(5, 0)
+                streakStmt.bindLong(6, 0)
+                streakStmt.executeInsert()
+                Toast.makeText(this, "Low score detected. Auto-created a study streak for $subject!", Toast.LENGTH_LONG).show()
+                
+                // Set an alarm for study
+                val alarmIntent = Intent(this, AlarmReceiver::class.java).apply {
+                    putExtra("EXTRA_TYPE", "STREAK")
+                    putExtra("EXTRA_ID", 1L) // Dummy id
+                    putExtra("EXTRA_TITLE", "Smart Revision: $subject")
+                    putExtra("EXTRA_TEXT", "Time to study for $subject and improve your grades!")
+                }
+                val pendingIntent = PendingIntent.getBroadcast(
+                    this, (5000 + examId).toInt(), alarmIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+                // Schedule alarm 1 day from now
+                val studyTime = System.currentTimeMillis() + 24 * 60 * 60 * 1000
+                try {
+                    alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, studyTime, pendingIntent)
+                } catch (e: SecurityException) {
+                    // Ignore
+                }
+            }
         } else {
             val stmt = db.compileStatement("UPDATE exams SET subject = ?, test_name = ?, date_millis = ?, marks_obtained = ?, total_marks = ?, notes = ?, reminder_time = ?, sound_uri = ? WHERE id = ?")
             stmt.bindString(1, subject)
@@ -173,7 +205,7 @@ class ExamEditorActivity : AppCompatActivity() {
         val intent = Intent(this, AlarmReceiver::class.java).apply {
             putExtra("EXTRA_TYPE", "EXAM")
             putExtra("EXTRA_ID", examId)
-            putExtra("EXTRA_TITLE", "Upcoming Exam: \$testName")
+            putExtra("EXTRA_TITLE", "Upcoming Exam: $testName")
             putExtra("EXTRA_TEXT", "Time to review your notes!")
             putExtra("EXTRA_SOUND", soundUri)
         }

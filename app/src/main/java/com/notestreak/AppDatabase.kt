@@ -4,7 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class AppDatabase(context: Context) : SQLiteOpenHelper(context, "notestreak_v2.db", null, 2) {
+class AppDatabase(context: Context) : SQLiteOpenHelper(context, "notestreak_v2.db", null, 3) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("""
             CREATE TABLE notes (
@@ -15,7 +15,9 @@ class AppDatabase(context: Context) : SQLiteOpenHelper(context, "notestreak_v2.d
                 is_favorite INTEGER DEFAULT 0,
                 updated_at INTEGER NOT NULL,
                 reminder_time INTEGER,
-                sound_uri TEXT
+                sound_uri TEXT,
+                is_canvas INTEGER DEFAULT 0,
+                canvas_data TEXT
             )
         """)
         db.execSQL("""
@@ -63,11 +65,10 @@ class AppDatabase(context: Context) : SQLiteOpenHelper(context, "notestreak_v2.d
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS notes")
-        db.execSQL("DROP TABLE IF EXISTS alarms")
-        db.execSQL("DROP TABLE IF EXISTS streaks")
-        db.execSQL("DROP TABLE IF EXISTS exams")
-        onCreate(db)
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE notes ADD COLUMN is_canvas INTEGER DEFAULT 0")
+            db.execSQL("ALTER TABLE notes ADD COLUMN canvas_data TEXT")
+        }
     }
     
     companion object {

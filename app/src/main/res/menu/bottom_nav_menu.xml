@@ -2,22 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_home"
-        android:icon="@android:drawable/ic_menu_today"
+        android:icon="@drawable/ic_pro_home"
         android:title="Home" />
     <item
         android:id="@+id/nav_notes"
-        android:icon="@android:drawable/ic_menu_edit"
+        android:icon="@drawable/ic_pro_notes"
         android:title="Notes" />
     <item
-        android:id="@+id/nav_alarms"
-        android:icon="@android:drawable/ic_lock_idle_alarm"
-        android:title="Alarms" />
+        android:id="@+id/nav_add"
+        android:icon="@drawable/ic_pro_add"
+        android:title="" />
     <item
         android:id="@+id/nav_streaks"
-        android:icon="@android:drawable/ic_menu_myplaces"
+        android:icon="@drawable/ic_pro_streaks"
         android:title="Streaks" />
     <item
         android:id="@+id/nav_exams"
-        android:icon="@android:drawable/ic_menu_agenda"
+        android:icon="@drawable/ic_pro_exams"
         android:title="Exams" />
 </menu>
