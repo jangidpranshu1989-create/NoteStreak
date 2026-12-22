@@ -1,71 +1,61 @@
-NoteStreak
-Your notes, habits, and exam prep — all in one offline app.
-NoteStreak is a free, open-source productivity app that combines note-taking, habit/streak tracking, exam score logging, and alarms into a single clean, distraction-free tool. No accounts, no cloud sync, no ads — everything stays on your device.
-✨ Features
-📝 Notes
-Quick, distraction-free note-taking, always accessible from the home screen.
-🔥 Streaks & Habits
-Track daily habits and build streaks that actually motivate you. See your best active streak front and center, and mark habits done with a single tap.
-📊 Exam Tracker
-Log test scores by subject and chapter, track marks obtained vs. total, and see your average score at a glance. Filter by Upcoming and Completed to stay on top of what's next.
-⏰ Alarms
-Set custom alarms with repeat schedules, labels, and sounds — built right in, no separate clock app needed.
-📅 Home Dashboard
-A daily overview: today's habit progress, a monthly calendar with activity markers, and quick access to recent notes.
-📸 Screenshots
-Home
-Exam Tracker
-Streaks
-�
-�
-�
-🔒 Privacy First
-100% offline — no internet permission required for core features
-No accounts — nothing to sign up for
-No analytics or trackers
-No ads
-All your data — notes, streaks, exam scores — stays on your device
-📲 Installation
-Option 1: Download the APK
-Go to the Releases page
-Download the latest app-release.apk
-On your Android device, enable "Install unknown apps" for your file manager/browser (Settings → Apps → Special app access)
-Open the downloaded APK and install
-Option 2: Build from source
+# NoteStreak
+
+**Your notes, habits and exam prep in one offline-first Android app.**
+
+NoteStreak combines note-taking, habit streaks, an exam score tracker, alarms and an AI study assistant in one clean app. You don't need an account. Everything except the optional AI chat stays on your device.
+
+## Features
+
+- **Notes:** a rich note editor with Markdown and maths rendering (`MarkdownMathView`), plus a freehand **canvas** for drawings and diagrams
+- **Voice notes:** record audio in a foreground service
+- **Streaks and habits:** track daily habits, see your best active streak and mark habits done in one tap
+- **Exam tracker:** log scores by subject and chapter, compare marks with the total, see your average, and filter by upcoming or completed
+- **Alarms:** custom alarms with repeat schedules, labels and your own sounds. They survive reboots and use exact alarms.
+- **Calendar dashboard:** today's progress and a monthly calendar with activity markers
+- **AI chat:** ask study questions through Groq. It uses ML Kit text recognition to read text from the screen or images.
+- **Home-screen widget**
+- A crash handler with friendly error reporting
+
+## Download
+
+Get the latest APK from [Releases](https://github.com/jangidpranshu1989-create/NoteStreak/releases/latest), then allow "Install unknown apps" for your browser or file manager and open the APK.
+
+## Build from source
+
+Requirements: JDK 17 and Android SDK 34.
+
+```bash
 git clone https://github.com/jangidpranshu1989-create/NoteStreak.git
 cd NoteStreak
+echo 'GROQ_API_KEY="your-groq-key"' >> local.properties   # optional, for AI chat
 ./gradlew assembleDebug
-The built APK will be at app/build/outputs/apk/debug/app-debug.apk.
-🛠️ Built With
-Kotlin — 100% native Android
-Jetpack Compose — modern declarative UI
-Material 3 — design system
-Room — local on-device database
-🤝 Contributing
-Issues and pull requests are welcome. If you find a bug or have a feature idea, open an issue — this project is actively maintained.
-📄 License
-This project is licensed under the MIT License — see the LICENSE file for details. You're free to use, modify, and distribute this software, including for commercial purposes.
-⭐ Support the Project
-If NoteStreak is useful to you, consider starring the repo — it helps others discover the project and motivates continued development.
+```
 
-## How to Build and Install in Termux
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Release builds read the `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` Gradle properties.
 
-1. **Set your SDK Directory**:
-   Create a `local.properties` file pointing to your Android SDK:
-   ```bash
-   echo "sdk.dir=$HOME/android-sdk" > local.properties
-   ```
+## Tech stack
 
-2. **Build the APK**:
-   Run the included Gradle wrapper to compile the app.
-   ```bash
-   ./gradlew assembleDebug
-   ```
+Kotlin, Android Views with ViewBinding, Material Components, Fragments and RecyclerView, ViewModel and LiveData, a local database (`AppDatabase`), OkHttp and Gson, and ML Kit text recognition.
 
-3. **Install the App**:
-   Once the build completes successfully, copy the APK to your downloads folder so Android can install it.
-   ```bash
-   cp app/build/outputs/apk/debug/app-debug.apk ~/storage/downloads/NoteStreak.apk
-   termux-open ~/storage/downloads/NoteStreak.apk
-   ```
-.
+## Project structure
+
+```
+app/src/main/java/com/notestreak/
+├── *Activity.kt     Note, canvas, exam, alarm and streak editors and details
+├── fragments/       Notes, Streaks, Calendar, Alarms, AI chat, Settings
+├── adapters/        RecyclerView adapters
+├── canvas/          Drawing canvas
+├── models/          Data models
+├── AlarmReceiver.kt, BootReceiver.kt, VoiceRecordService.kt, WidgetProvider.kt
+└── GroqApiClient.kt
+```
+
+## Privacy
+
+- No account and no analytics
+- Notes, streaks, exams and alarms are stored only on your device
+- Internet is used only for the optional AI chat, which sends your question to Groq
+
+## Contributing
+
+Issues and pull requests are welcome. Open an issue for bugs or feature ideas.
